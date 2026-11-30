@@ -324,6 +324,46 @@ public class ShaderNoise extends ApplicationAdapter {
                 }
             }
         }
+        else if(Gdx.input.isKeyJustPressed(U)) { // huuuue rotate
+            System.out.println(seed + "_" + rMod + "_" + gMod + "_" + bMod + "_" + twist + "_" + ((speed - 1) * 600) + "_" + shaderIndex);
+            clipboard.setContents(seed + "_" + rMod + "_" + gMod + "_" + bMod + "_" + twist + "_" + ((speed - 1) * 600) + "_" + shaderIndex);
+            if (Gdx.app.getType() != Application.ApplicationType.WebGL && gif != null) {
+                frames.clear();
+                FrameBuffer fb = new FrameBuffer(Pixmap.Format.RGB888, width, height, false);
+                for (int i = 0; i < FRAMES; i++) {
+                    fb.begin();
+                    batch.begin();
+                    batch.getShader().setUniformf("u_seed", seed);
+                    batch.getShader().setUniformf("u_time", i * (TrigTools.PI2 / FRAMES) + 5.25f);
+                    batch.getShader().setUniformf("u_resolution", width, height);
+                    batch.getShader().setUniformf("u_adj",
+                        i / (float)FRAMES,
+                        gMod,
+                        bMod,
+                        twist);
+                    batch.setPackedColor(Color.WHITE_FLOAT_BITS);
+                    batch.draw(pixel, 0f, 0f, width, height);
+                    batch.end();
+                    Pixmap np = Pixmap.createFromFrameBuffer(0, 0, width, height);//, np = new Pixmap(width, height, Pixmap.Format.RGBA8888);
+//                    Pixmap tp = Pixmap.createFromFrameBuffer(0, 0, width<<1, height<<1), np = new Pixmap(width, height, Pixmap.Format.RGBA8888);
+//                    np.drawPixmap(tp, 0, 0, width<<1, height<<1, 0, 0, width, height);
+                    frames.add(np);
+//                    tp.dispose();
+                    fb.end();
+                }
+                gif.setDitherAlgorithm(
+                    shaderIndex == 7 || shaderIndex == 9 || shaderIndex == 10 || shaderIndex == 11
+                        ? Dithered.DitherAlgorithm.NONE : Dithered.DitherAlgorithm.LOAF);
+
+                gif.palette.analyzeReductive(frames, 50);
+                gif.write(Gdx.files.local("out/gif/" +
+                    (seed + "_" + rMod + "_" + gMod + "_" + bMod + "_" + twist + "_" + 0 + "_" + shaderIndex)
+                    + "u.gif"), frames, 20);
+                for (int i = 0; i < frames.size; i++) {
+                    frames.get(i).dispose();
+                }
+            }
+        }
 
         final float fTime = (TimeUtils.timeSinceMillis(startTime) & 0x7FFFFFL) * 0x1p-11f * speed;
         batch.begin();
