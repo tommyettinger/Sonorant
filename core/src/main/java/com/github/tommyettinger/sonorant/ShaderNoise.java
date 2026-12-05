@@ -33,7 +33,7 @@ public class ShaderNoise extends ApplicationAdapter {
 
     private SpriteBatch batch;
     private Texture pixel;
-    private int shaderIndex = 0;
+    private int shaderIndex = 2;
     private final ShaderProgram[] shaders = new ShaderProgram[18];
     private AnimatedGif gif;
 

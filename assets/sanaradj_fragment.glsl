@@ -55,7 +55,7 @@ void main() {
     // Only needed so v_texCoords and u_texture don't get eliminated for lack of use.
     if (texture2D(u_texture, v_texCoords).a <= 0.) discard;
     // The seed uniform includes the number of divisions, stored as the first digit, and made betweeen 2 and 12.
-    float DIVISIONS = mod(floor(u_seed), 10.0) + 2.0;
+    float DIVISIONS = mod(floor(u_seed), 10.0) + 1.0;
     // This goes up and down with the a uniform, between 1 and 11.
     float TWISTINESS = sin(PI2 * u_adj.a) * 5.0 + 6.0;
 
