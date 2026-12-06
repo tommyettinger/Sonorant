@@ -4,6 +4,30 @@
 // All mantissa bits for each of these hashes seem quite random.
 // About 24 decent-quality random bits can be obtained from any of these hashes if the inputs are not too close.
 
+float floohash11(float p1)
+{
+    return fract(13.7548776662466927 * fract(15.5698402909980532 *
+    exp(fract(0.8191725133961645 * p1) - fract(0.6710436067037893 * p1))));
+}
+
+vec2 floohash22(vec2 p2)
+{
+    return fract(13.7548776662466927 * fract(15.5698402909980532 *
+    exp(fract(0.8191725133961645 * p2) - fract(0.6710436067037893 * p2))));
+}
+
+vec3 floohash33(vec3 p3)
+{
+    return fract(13.7548776662466927 * fract(15.5698402909980532 *
+    exp(fract(0.8191725133961645 * p3) - fract(0.6710436067037893 * p3))));
+}
+
+vec4 floohash44(vec4 p4)
+{
+    return fract(13.7548776662466927 * fract(15.5698402909980532 *
+    exp(fract(0.8191725133961645 * p4) - fract(0.6710436067037893 * p4))));
+}
+
 vec3 floohash31(float p1)
 {
     return fract(13.7548776662466927 * fract(15.5698402909980532 *

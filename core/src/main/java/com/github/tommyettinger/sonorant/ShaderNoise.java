@@ -34,7 +34,7 @@ public class ShaderNoise extends ApplicationAdapter {
     private SpriteBatch batch;
     private Texture pixel;
     private int shaderIndex = 0;
-    private final ShaderProgram[] shaders = new ShaderProgram[18];
+    private final ShaderProgram[] shaders = new ShaderProgram[19];
     private AnimatedGif gif;
 
     private long startTime;
@@ -210,6 +210,14 @@ public class ShaderNoise extends ApplicationAdapter {
         shaders[17] = shaderFoaltAdj = new ShaderProgram(Gdx.files.internal("foam_vertex.glsl"), Gdx.files.internal("foaltadj_fragment.glsl"));
         if (!shaderFoaltAdj.isCompiled()) {
             Gdx.app.error("Shader", "error compiling shaderFoaltAdj:\n" + shaderFoaltAdj.getLog());
+            Gdx.app.exit();
+            return;
+        }
+
+        ShaderProgram shaderSabicAdj;
+        shaders[18] = shaderSabicAdj = new ShaderProgram(Gdx.files.internal("foam_vertex.glsl"), Gdx.files.internal("sabicadj_fragment.glsl"));
+        if (!shaderSabicAdj.isCompiled()) {
+            Gdx.app.error("Shader", "error compiling shaderSabicAdj:\n" + shaderSabicAdj.getLog());
             Gdx.app.exit();
             return;
         }
