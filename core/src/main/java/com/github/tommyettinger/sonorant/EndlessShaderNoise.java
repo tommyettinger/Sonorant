@@ -27,7 +27,7 @@ public class EndlessShaderNoise extends ApplicationAdapter {
     private SpriteBatch batch;
     private Texture pixel;
     private int shaderIndex = 0;
-    private final ShaderProgram[] shaders = new ShaderProgram[19];
+    private final ShaderProgram[] shaders = new ShaderProgram[20];
 
     private long startTime;
     private float seed = 3.1337f;
@@ -201,6 +201,14 @@ public class EndlessShaderNoise extends ApplicationAdapter {
         shaders[18] = shaderSabicAdj = new ShaderProgram(Gdx.files.internal("foam_vertex.glsl"), Gdx.files.internal("sabicadj_fragment.glsl"));
         if (!shaderSabicAdj.isCompiled()) {
             Gdx.app.error("Shader", "error compiling shaderSabicAdj:\n" + shaderSabicAdj.getLog());
+            Gdx.app.exit();
+            return;
+        }
+
+        ShaderProgram shaderSabicridAdj;
+        shaders[19] = shaderSabicridAdj = new ShaderProgram(Gdx.files.internal("foam_vertex.glsl"), Gdx.files.internal("sabicridadj_fragment.glsl"));
+        if (!shaderSabicridAdj.isCompiled()) {
+            Gdx.app.error("Shader", "error compiling shaderSabicridAdj:\n" + shaderSabicridAdj.getLog());
             Gdx.app.exit();
             return;
         }
