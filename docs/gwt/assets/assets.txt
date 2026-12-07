@@ -17,6 +17,7 @@ t:meltadj_fragment.glsl:meltadj_fragment-1db10b09dc07175290ee58bb150747ac.glsl:2
 t:northadj_fragment.glsl:northadj_fragment-d44c4814415c12f35c625787b5594254.glsl:1726:application/unknown:1
 i:pets.jpg:pets-77ce0e81c634ebe9943966a68393846c.jpg:222871:image/jpeg:1
 t:sabicadj_fragment.glsl:sabicadj_fragment-3c78561eb872f59639fc892e862d4459.glsl:4321:application/unknown:1
+t:sabicridadj_fragment.glsl:sabicridadj_fragment-496be4541ed9d280697dc9270340194f.glsl:4349:application/unknown:1
 t:sahahadj_fragment.glsl:sahahadj_fragment-642cb4e58489221e7f2c951c4e29818b.glsl:3388:application/unknown:1
 t:sanaradj_fragment.glsl:sanaradj_fragment-7f792349bdbd3f30f95227da5614e606.glsl:4168:application/unknown:1
 t:valtueadj_fragment.glsl:valtueadj_fragment-3a7ac4fa70cd34427576afe3bdcf0899.glsl:5032:application/unknown:1
